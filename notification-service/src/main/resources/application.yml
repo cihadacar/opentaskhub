@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: notification-service
+
+  profiles:
+    active: local
+
+server:
+  port: 9090
+
+management:
+  server:
+    port: 9091
+  endpoints:
+    web:
+      exposure: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+---
+spring:
+  config:
+    activate:
+      on-profile: local
+
+logging:
+  level:
+    com.taskhub: DEBUG
+    org.springframework.security: DEBUG
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+logging:
+  level:
+    com.taskhub: INFO
+    org.springframework.security: WARN
