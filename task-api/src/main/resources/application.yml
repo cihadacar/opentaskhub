@@ -27,23 +27,8 @@ spring:
     locations: classpath:db/migration
     baseline-on-migrate: true
 
-  jackson:
-    default-property-inclusion: non_null
-    serialization:
-      write-dates-as-timestamps: false
-
 server:
   port: 8080
-
-management:
-  server:
-    port: 8081
-  endpoints:
-    web:
-      exposure: health,info,prometheus,metrics
-  endpoint:
-    health:
-      show-details: when-authorized
 
 ---
 spring:

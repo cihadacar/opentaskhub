@@ -2,6 +2,8 @@ package com.taskhub.api.task.event;
 
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -37,6 +39,7 @@ public class TaskEventOutbox {
     @Column(name = "schema_version", nullable = false)
     private Integer schemaVersion = 1;
 
+    @JdbcTypeCode(SqlTypes.JSON)
     @Column(nullable = false, columnDefinition = "jsonb")
     private String payload;
 
