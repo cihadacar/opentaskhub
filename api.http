@@ -1,0 +1,308 @@
+### Variables
+@baseUrl = http://localhost:8080/api/v1
+@contentType = application/json
+
+# After login, paste token here
+@authToken = YOUR_JWT_TOKEN_HERE
+
+#################################################################
+# AUTH
+#################################################################
+
+### Register a new user
+# @name registerUser
+POST {{baseUrl}}/auth/register
+Content-Type: {{contentType}}
+
+{
+  "email": "alice@example.com",
+  "password": "securePass123",
+  "displayName": "Alice"
+}
+
+### Register an admin user
+# @name registerAdmin
+POST {{baseUrl}}/auth/register
+Content-Type: {{contentType}}
+
+{
+  "email": "admin@example.com",
+  "password": "adminPass123",
+  "displayName": "Admin User"
+}
+
+### Login as regular user
+# @name loginUser
+POST {{baseUrl}}/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "alice@example.com",
+  "password": "securePass123"
+}
+
+### Login as admin
+# @name loginAdmin
+POST {{baseUrl}}/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "admin@example.com",
+  "password": "adminPass123"
+}
+
+#################################################################
+# USER PROFILE
+#################################################################
+
+### Get my profile
+GET {{baseUrl}}/users/me
+Authorization: Bearer {{authToken}}
+
+#################################################################
+# ADMIN - USER MANAGEMENT
+#################################################################
+
+### List all users (admin)
+GET {{baseUrl}}/admin/users?page=0&size=20
+Authorization: Bearer {{authToken}}
+
+### Change user role to ADMIN
+PATCH {{baseUrl}}/admin/users/{{userId}}/role
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "role": "ADMIN"
+}
+
+### Change user role to USER
+PATCH {{baseUrl}}/admin/users/{{userId}}/role
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "role": "USER"
+}
+
+#################################################################
+# PROJECTS
+#################################################################
+
+### Create a project
+# @name createProject
+POST {{baseUrl}}/projects
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "name": "My First Project",
+  "description": "A project for testing"
+}
+
+### Create another project
+POST {{baseUrl}}/projects
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "name": "Backend API",
+  "description": "REST API development"
+}
+
+### List all projects
+GET {{baseUrl}}/projects?page=0&size=20
+Authorization: Bearer {{authToken}}
+
+### List projects filtered by name
+GET {{baseUrl}}/projects?name=first&page=0&size=10
+Authorization: Bearer {{authToken}}
+
+### Get a project by ID
+GET {{baseUrl}}/projects/{{projectId}}
+Authorization: Bearer {{authToken}}
+
+### Update a project (full replace)
+PUT {{baseUrl}}/projects/{{projectId}}
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+If-Match: "{{projectVersion}}"
+
+{
+  "name": "My Updated Project",
+  "description": "Updated description"
+}
+
+### Delete a project
+DELETE {{baseUrl}}/projects/{{projectId}}
+Authorization: Bearer {{authToken}}
+
+#################################################################
+# TASKS
+#################################################################
+
+### Create a task in a project
+# @name createTask
+POST {{baseUrl}}/projects/{{projectId}}/tasks
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "title": "Implement authentication",
+  "description": "Add JWT login and register endpoints",
+  "priority": "HIGH",
+  "assigneeId": "{{assigneeId}}"
+}
+
+### Create another task
+POST {{baseUrl}}/projects/{{projectId}}/tasks
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "title": "Write unit tests",
+  "description": "Cover service layer with tests",
+  "priority": "MEDIUM"
+}
+
+### Create a low-priority task
+POST {{baseUrl}}/projects/{{projectId}}/tasks
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "title": "Update README",
+  "priority": "LOW"
+}
+
+### List tasks in a project
+GET {{baseUrl}}/projects/{{projectId}}/tasks?page=0&size=20
+Authorization: Bearer {{authToken}}
+
+### List tasks filtered by status
+GET {{baseUrl}}/projects/{{projectId}}/tasks?status=TODO&page=0&size=10
+Authorization: Bearer {{authToken}}
+
+### List tasks filtered by priority
+GET {{baseUrl}}/projects/{{projectId}}/tasks?priority=HIGH&page=0&size=10
+Authorization: Bearer {{authToken}}
+
+### List tasks sorted by priority
+GET {{baseUrl}}/projects/{{projectId}}/tasks?sort=priority,desc&page=0&size=10
+Authorization: Bearer {{authToken}}
+
+### Get a task by ID
+GET {{baseUrl}}/tasks/{{taskId}}
+Authorization: Bearer {{authToken}}
+
+### Update a task (full replace)
+PUT {{baseUrl}}/tasks/{{taskId}}
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "title": "Implement authentication",
+  "description": "JWT login, register, and token refresh",
+  "status": "IN_PROGRESS",
+  "priority": "CRITICAL",
+  "assigneeId": "{{assigneeId}}"
+}
+
+### Delete a task
+DELETE {{baseUrl}}/tasks/{{taskId}}
+Authorization: Bearer {{authToken}}
+
+#################################################################
+# TAGS
+#################################################################
+
+### Create a tag in a project
+# @name createTag
+POST {{baseUrl}}/projects/{{projectId}}/tags
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "name": "bug-fix",
+  "color": "#FF0000"
+}
+
+### Create another tag
+POST {{baseUrl}}/projects/{{projectId}}/tags
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "name": "feature",
+  "color": "#00FF00"
+}
+
+### Create a third tag
+POST {{baseUrl}}/projects/{{projectId}}/tags
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "name": "urgent",
+  "color": "#FF6600"
+}
+
+### List all tags in a project
+GET {{baseUrl}}/projects/{{projectId}}/tags
+Authorization: Bearer {{authToken}}
+
+### Replace task tags (atomic)
+PUT {{baseUrl}}/tasks/{{taskId}}/tags
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "tagIds": ["{{tagId1}}", "{{tagId2}}"]
+}
+
+### Remove all tags from a task
+PUT {{baseUrl}}/tasks/{{taskId}}/tags
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "tagIds": []
+}
+
+### Delete a tag
+DELETE {{baseUrl}}/projects/{{projectId}}/tags/{{tagId}}
+Authorization: Bearer {{authToken}}
+
+#################################################################
+# COMMON ERROR SCENARIOS
+#################################################################
+
+### Unauthorized - no token
+GET {{baseUrl}}/users/me
+
+### Forbidden - user accessing admin endpoint
+GET {{baseUrl}}/admin/users
+Authorization: Bearer {{authToken}}
+
+### Not found - nonexistent project
+GET {{baseUrl}}/projects/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{authToken}}
+
+### Validation error - missing required field
+POST {{baseUrl}}/projects
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "description": "Missing name field"
+}
+
+### Conflict - duplicate project name
+POST {{baseUrl}}/projects
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "name": "My First Project",
+  "description": "Duplicate name"
+}
